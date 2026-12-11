@@ -87,15 +87,20 @@ def _load_previous(path: Path) -> list[dict]:
     return data.get("deals", []) if isinstance(data, dict) else []
 
 
-def merge_with_previous(deals: list[Deal], previous: list[dict], keep_hours: int = 48,
-                        cap: int = 1500, allowed_sources: Optional[set[str]] = None) -> list[Deal]:
-    """Keep recent posts that fell off the front page, so the list stays full.
+def merge_with_previous(deals: list[Deal], previous: list[dict],
+                        keep_hours: Optional[int] = None, cap: int = 1500,
+                        allowed_sources: Optional[set[str]] = None) -> list[Deal]:
+    """Keep older posts that fell off the front page, so the list stays full.
+
+    The carry-over is limited by ``cap`` alone (newest first); a post is not
+    dropped just because it is old.  ``keep_hours`` is only an optional safety
+    net: leave it ``None`` (the default) to keep everything within ``cap``.
 
     ``allowed_sources`` limits the carry-over to sources that are still
     registered, so a community removed from the crawler disappears from the
-    site on the next run instead of lingering for the 48 hour window.
+    site on the next run instead of lingering.
     """
-    cutoff = now_kst() - timedelta(hours=keep_hours)
+    cutoff = now_kst() - timedelta(hours=keep_hours) if keep_hours else None
     have = {d.url for d in deals} | {d.id for d in deals}
     extra: list[Deal] = []
     for raw in previous:
@@ -111,7 +116,7 @@ def merge_with_previous(deals: list[Deal], previous: list[dict], keep_hours: int
             posted = None
         if posted is not None and posted.tzinfo is None:
             posted = posted.replace(tzinfo=now_kst().tzinfo)
-        if posted is not None and posted < cutoff:
+        if cutoff is not None and posted is not None and posted < cutoff:
             continue
         try:
             deal = Deal(
@@ -144,7 +149,7 @@ def write_outputs(
     out_dir: Path,
     merge: bool = True,
     cap: int = 1500,
-    keep_hours: int = 48,
+    keep_hours: Optional[int] = None,
 ) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     deals: list[Deal] = []
