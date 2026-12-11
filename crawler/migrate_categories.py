@@ -28,7 +28,7 @@ from hotdeal_crawler.normalize import (  # noqa: E402
     CATEGORIES, detect_category, is_ad_title, is_non_deal_post,
 )
 
-NOISE_SOURCES = {"ppomppu", "ppomppu_phone", "dcinside"}
+NOISE_SOURCES = {"ppomppu", "dcinside"}
 
 
 def main() -> int:

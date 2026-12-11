@@ -9,9 +9,11 @@ NOT imported/registered: those three sites block foreign (GitHub Actions) IPs,
 so they are parked until the crawl runs from a Korean server.  To switch one
 back on, add its module name to the import list and to `_autoregister()` below.
 
-알뜰폰 쪽은 `ppomppu_phone.py`(뽐뿌 휴대폰뽐뿌)와 `moyoplan.py`(모요 요금제)를
-씁니다.  알뜰폰허브(mvnohub.kr)는 해외 IP를 막아 GitHub Actions 에서 열리지
-않아 넣지 않았습니다.
+알뜰폰은 `moyoplan.py`(모요 요금제)를 씁니다.  알뜰폰허브(mvnohub.kr)는 해외
+IP 를 막아 GitHub Actions 에서 열리지 않아 넣지 않았습니다.
+`ppomppu_phone.py`(뽐뿌 휴대폰뽐뿌)는 만들어 두었지만 **등록하지 않았습니다** —
+실제로 돌려 보니 그 게시판은 판매점 시세표 광고가 대부분이라 걸러도 쓸 만한
+요금제 글이 거의 나오지 않았습니다(자세한 내용은 그 파일의 설명 참고).
 """
 from __future__ import annotations
 
@@ -32,8 +34,8 @@ def register(cls: type[BaseSource]) -> type[BaseSource]:
 def all_sources() -> list[type[BaseSource]]:
     # order = display order on the site
     order = [
-        "ppomppu", "ppomppu_phone", "ruliweb", "clien", "arca", "dogdrip",
-        "eomisae", "mamibebe", "dcinside", "moyoplan",
+        "ppomppu", "ruliweb", "clien", "arca", "dogdrip", "eomisae",
+        "mamibebe", "dcinside", "moyoplan",
     ]
     return [_REGISTRY[k] for k in order if k in _REGISTRY] + [
         _REGISTRY[k] for k in sorted(_REGISTRY) if k not in order
@@ -82,7 +84,6 @@ from . import (  # noqa: E402,F401  (import for side effect: registration)
     mamibebe,
     moyoplan,
     ppomppu,
-    ppomppu_phone,
     ruliweb,
 )
 
@@ -98,7 +99,7 @@ def _autoregister() -> None:
 
     package = __name__
     for module_name in ("arca", "clien", "dcinside", "dogdrip", "eomisae",
-                        "mamibebe", "moyoplan", "ppomppu", "ppomppu_phone", "ruliweb"):
+                        "mamibebe", "moyoplan", "ppomppu", "ruliweb"):
         module = importlib.import_module(f"{package}.{module_name}")
         for _, obj in inspect.getmembers(module, inspect.isclass):
             if issubclass(obj, BaseSource) and obj is not BaseSource and obj.key:
