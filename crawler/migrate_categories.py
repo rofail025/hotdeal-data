@@ -8,6 +8,10 @@
 쌓여 있는 글(이월분)에 구버전 카테고리(게임·PC·가전·생활용품·화장품 …)가
 남아 있지 않도록 지금 저장된 파일도 같은 규칙으로 다시 매깁니다.
 `is_popular` 필드가 없는 예전 글에는 false 를 넣어 둡니다.
+
+카테고리를 다시 매기면서 딜이 아닌 글도 함께 걷어냅니다 — 어미새 목록 광고
+줄(`list_ad_link`)과, 뽐뿌·디시의 가격도 할인 표지도 없는 잡담·뉴스 글입니다
+(runner.write_outputs 와 같은 규칙).
 """
 from __future__ import annotations
 
@@ -20,7 +24,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from hotdeal_crawler.normalize import CATEGORIES, detect_category  # noqa: E402
+from hotdeal_crawler.normalize import (  # noqa: E402
+    CATEGORIES, detect_category, is_ad_title, is_non_deal_post,
+)
+
+NOISE_SOURCES = {"ppomppu", "dcinside"}
 
 
 def main() -> int:
@@ -40,12 +48,24 @@ def main() -> int:
 
     before = Counter(str(d.get("category") or "기타") for d in deals)
     changed = 0
+    dropped_ads = 0
+    dropped_junk = 0
+    kept: list[dict] = []
     for deal in deals:
-        new_category = detect_category(deal.get("title"), deal.get("raw_category"))
+        title = deal.get("title")
+        if deal.get("source") == "eomisae" and is_ad_title(title):
+            dropped_ads += 1
+            continue
+        if deal.get("source") in NOISE_SOURCES and is_non_deal_post(title, deal.get("price_num")):
+            dropped_junk += 1
+            continue
+        new_category = detect_category(title, deal.get("raw_category"))
         if deal.get("category") != new_category:
             changed += 1
         deal["category"] = new_category
         deal.setdefault("is_popular", False)
+        kept.append(deal)
+    deals = kept
 
     payload["count"] = len(deals)
     path.write_text(
@@ -54,6 +74,10 @@ def main() -> int:
 
     after = Counter(d["category"] for d in deals)
     print(f"대상 {path} · 글 {len(deals)}개 · 카테고리 변경 {changed}개")
+    if dropped_ads:
+        print(f"광고 글 {dropped_ads}개 제거 (list_ad_link)")
+    if dropped_junk:
+        print(f"잡담·뉴스 글 {dropped_junk}개 제거")
     print("\n이전:")
     for name, n in before.most_common():
         print(f"  {name:10s} {n:4d}")

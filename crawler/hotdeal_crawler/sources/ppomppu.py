@@ -23,7 +23,7 @@ from bs4 import BeautifulSoup
 
 from ..base import BaseSource, clean, img_url, soup_of
 from ..models import Deal, now_kst
-from ..normalize import parse_when
+from ..normalize import is_non_deal_post, parse_price, parse_when
 
 NO_RE = re.compile(r"[?&]no=(\d+)")
 
@@ -69,6 +69,30 @@ class PpomppuSource(BaseSource):
                   "application/xml;q=0.9,*/*;q=0.8",
     }
     native_patterns = (r"[?&]no=(\d+)",)
+
+    # ------------------------------------------------------------------ #
+    def crawl(self, fetcher, limit: int = 60):
+        """뽐뿌게시판에는 딜이 아닌 잡담·뉴스 글이 같이 올라옵니다.
+
+        가격도 할인/쿠폰/무료 표지도 없고 제목에 상품 낱말조차 없는 글
+        ("아주 전 탈탈 털렸네요", "진짜 임x희 대단하네요", "롯데온도 털렸네요 ㅜ")
+        은 화면에 올리지 않습니다.  판별 규칙은 normalize.is_non_deal_post 이고,
+        이월분 정리(runner.write_outputs)에도 같은 함수가 쓰입니다.
+        """
+        result = super().crawl(fetcher, limit=limit)
+        kept: list[Deal] = []
+        junk = 0
+        for deal in result.deals:
+            _, price_num, _ = parse_price(deal.price_text, deal.title)
+            if is_non_deal_post(deal.title, price_num):
+                junk += 1
+                continue
+            kept.append(deal)
+        if junk:
+            print(f"    · {self.label}: 잡담·뉴스 글 {junk}개 걸음", flush=True)
+        result.deals = kept
+        result.count = len(kept)
+        return result
 
     # ------------------------------------------------------------------ #
     def parse(self, html: str, url: str) -> list[Deal]:
