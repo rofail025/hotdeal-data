@@ -16,6 +16,8 @@ class DogdripSource(BaseSource):
     key = "dogdrip"
     label = "개드립"
     list_urls = ("https://www.dogdrip.net/hotdeal",)
+    # 게시판이 직접 운영하는 "핫딜 인기글" 탭.
+    popular_urls = ("https://www.dogdrip.net/hotdeal?sort_index=popular",)
     use_jina = True
     native_patterns = (r"/hotdeal/(\d+)",)
 
@@ -71,6 +73,59 @@ class DogdripSource(BaseSource):
                     raw_category=raw_cate,
                     mall="",
                     category="",
+                )
+            )
+        return deals
+
+    # ------------------------------------------------------------------ #
+    def parse_popular(self, html: str, url: str) -> list[Deal]:
+        """인기글 탭은 일반 목록과 마크업이 다릅니다(li.ed.webzine)."""
+        s = soup_of(html)
+        deals: list[Deal] = []
+        seen: set[str] = set()
+        for li in s.select("li.ed.webzine"):
+            a = li.select_one("a.ed.title-link")
+            if not a:
+                continue
+            title = clean(a.get_text(" "))
+            if not title:
+                continue
+            srl = (a.get("data-document-srl") or "").strip()
+            href = abs_url(url, a.get("href"))
+            native_id = srl or native_from(href, self.native_patterns)
+            if native_id in seen:
+                continue
+            seen.add(native_id)
+
+            badge = None
+            for span in li.select("div.list-meta span.text-muted"):
+                text = clean(span.get_text())
+                if text.startswith("[") and text.endswith("]"):
+                    badge = text.strip("[]").strip()
+                    break
+
+            clock = li.select_one("i.fa-clock")
+            time_text = ""
+            if clock is not None:
+                holder = clock.find_parent("span")
+                time_text = clean(holder.get_text(" ") if holder else "")
+            posted = parse_when(time_text)
+
+            thumb = li.select_one("img.webzine-thumbnail") or li.select_one("img.ed.webzine-thumbnail")
+            deals.append(
+                Deal(
+                    source=self.key,
+                    source_label=self.label,
+                    native_id=native_id,
+                    title=title,
+                    url=f"https://www.dogdrip.net/hotdeal/{native_id}",
+                    thumbnail=img_url(url, (thumb.get("src") or thumb.get("data-list-thumbnail-original"))
+                                      if thumb else None),
+                    posted_at=posted or now_kst().replace(tzinfo=None),
+                    raw_category=badge,
+                    mall="",
+                    category="",
+                    is_popular=True,
                 )
             )
         return deals

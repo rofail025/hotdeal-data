@@ -39,6 +39,9 @@ class Deal:
     crawled_at: datetime = field(default_factory=now_kst)
     raw_category: Optional[str] = None
     comments: Optional[int] = None   # 댓글 수 (알려 주는 소스만, 예: 맘이베베)
+    # 게시판이 스스로 고른 인기글/베스트/화제 피드에서도 확인된 글.
+    # category 는 그대로 두고 이 플래그로 사이트의 `인기` 탭에 함께 노출합니다.
+    is_popular: bool = False
 
     @property
     def id(self) -> str:

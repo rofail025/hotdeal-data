@@ -131,6 +131,8 @@ class EomisaeSource(BaseSource):
                     raw_category=raw_cate,
                     mall="",
                     category="",
+                    # /fs 는 게시판이 직접 고른 인기정보 피드라 인기글로 표시합니다.
+                    is_popular="/fs" in url,
                 )
             )
         return deals
@@ -169,6 +171,7 @@ class EomisaeSource(BaseSource):
                     posted_at=posted,
                     mall="",
                     category="",
+                    is_popular="/fs" in url,
                 )
             )
         return deals

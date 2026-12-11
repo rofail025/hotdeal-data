@@ -38,23 +38,26 @@ check("모르는 몰은 기타", canonical_mall("하림몰", "치킨너겟"), "�
 
 # --- category --------------------------------------------------------------
 check("식품", detect_category("포기김치 국내산 김장 김치 4kg"), "식품")
-check("생활용품", detect_category("3겹 화장지 30롤 2팩"), "생활용품")
-check("PC", detect_category("오리코 4포트 USB 3.0 허브"), "PC")
-check("게임", detect_category("[스팀] Hollow Knight 할인"), "게임")
-check("의류", detect_category("리복 클럽 C 85 스니커즈"), "의류")
-check("원본 카테고리 우선", detect_category("사과 5kg", "가전/TV"), "가전")
-check("원본이 기타면 제목으로", detect_category("3겹 화장지 30롤", "기타"), "생활용품")
+check("생활/주방", detect_category("3겹 화장지 30롤 2팩"), "생활/주방")
+check("디지털/PC", detect_category("오리코 4포트 USB 3.0 허브"), "디지털/PC")
+check("게임 → 디지털/PC", detect_category("[스팀] Hollow Knight 할인"), "디지털/PC")
+check("신발/잡화", detect_category("리복 클럽 C 85 스니커즈"), "신발/잡화")
+check("원본 카테고리 우선", detect_category("사과 5kg", "가전/TV"), "가전제품")
+check("원본이 기타면 제목으로", detect_category("3겹 화장지 30롤", "기타"), "생활/주방")
 # 게시판 말머리(뽐뿌·루리웹·아카라이브 등)가 우리 카테고리로 옮겨지는지
 check("뽐뿌 식품/건강", detect_category("오색칠콩&국산콩두유 40팩", "식품/건강"), "식품")
-check("뽐뿌 컴퓨터", detect_category("RTX 3060 그래픽카드", "컴퓨터"), "PC")
-check("뽐뿌 디지털", detect_category("갤럭시 버즈3", "디지털"), "PC")
-check("뽐뿌 가전/가구", detect_category("스탠바이미2", "가전/가구"), "가전")
-check("뽐뿌 의류/잡화", detect_category("TSA 하드캐리어", "의류/잡화"), "의류")
+check("뽐뿌 컴퓨터", detect_category("RTX 3060 그래픽카드", "컴퓨터"), "디지털/PC")
+check("뽐뿌 디지털", detect_category("갤럭시 버즈3", "디지털"), "디지털/PC")
+check("뽐뿌 가전/가구", detect_category("스탠바이미2", "가전/가구"), "가전제품")
+check("뽐뿌 의류/잡화 + 신발", detect_category("TSA 하드캐리어", "의류/잡화"), "신발/잡화")
+check("뽐뿌 의류/잡화 + 옷", detect_category("기모 트레이닝 팬츠", "의류/잡화"), "의류")
 check("루리웹 음식", detect_category("그냥 글", "음식"), "식품")
-check("루리웹 게임S/W", detect_category("그냥 글", "게임S/W"), "게임")
-check("아카라이브 SW/게임", detect_category("그냥 글", "SW/게임"), "게임")
-check("아카라이브 전자제품", detect_category("그냥 글", "전자제품"), "가전")
-check("개드립 전자", detect_category("그냥 글", "전자"), "가전")
+check("루리웹 게임S/W", detect_category("그냥 글", "게임S/W"), "디지털/PC")
+check("아카라이브 SW/게임", detect_category("그냥 글", "SW/게임"), "디지털/PC")
+check("아카라이브 전자제품", detect_category("그냥 글", "전자제품"), "가전제품")
+check("개드립 전자", detect_category("그냥 글", "전자"), "가전제품")
+check("개드립 생활용품", detect_category("그냥 글", "생활용품"), "생활/주방")
+check("개드립 상품권", detect_category("그냥 글", "상품권/쿠폰"), "도서/티켓")
 check("모르는 말머리는 제목으로", detect_category("포기김치 4kg", "취미용품"), "식품")
 # 제목 키워드 보강 — 예전에 `기타`로 빠지던 실제 게시글들
 for title, want in [
@@ -64,16 +67,29 @@ for title, want in [
     ("크라운산도 딸기 161g 2개", "식품"),
     ("정관장 아이패스 에너지샷 2병", "식품"),
     ("밀키스 제로 250ml 30캔", "식품"),
-    ("하루온 군인 해병 포켓용 핫팩 30개", "생활용품"),
-    ("[PSN] PS 2026 연말정산 PSN 아바타 (무료)", "게임"),
-    ("(에픽 스토어) Strange Antiquities 무료", "게임"),
-    ("[WearOS] SamWatch Simple Zeta 2024 일시 무료", "PC"),
-    ("[iOS] YouPlay 평생 IAP 일시 무료", "PC"),
-    ("[지마켓]Colorful RTX 3060 12GB", "PC"),
-    ("갤럭시 버즈3 FE 발매 98,990원", "가전"),
-    ("[끌올] 아마존 에어팟 프로 3 ($149.00)", "가전"),
+    ("하루온 군인 해병 포켓용 핫팩 30개", "생활/주방"),
+    ("[PSN] PS 2026 연말정산 PSN 아바타 (무료)", "디지털/PC"),
+    ("(에픽 스토어) Strange Antiquities 무료", "디지털/PC"),
+    ("[WearOS] SamWatch Simple Zeta 2024 일시 무료", "디지털/PC"),
+    ("[iOS] YouPlay 평생 IAP 일시 무료", "디지털/PC"),
+    ("[지마켓]Colorful RTX 3060 12GB", "디지털/PC"),
+    ("갤럭시 버즈3 FE 발매 98,990원", "가전제품"),
+    ("[끌올] 아마존 에어팟 프로 3 ($149.00)", "가전제품"),
     ("무탠다드 캐시미어 발마칸 블랙", "의류"),
-    ("[G마켓] 금고형 TSA 하드캐리어", "의류"),
+    ("[G마켓] 금고형 TSA 하드캐리어", "신발/잡화"),
+    ("하기스 네이처+맥스드라이 밴드/팬티 2박스", "유아동/반려"),
+    ("쿠팡) 캐치티니핑 쥬얼스타폰 87710원", "유아동/반려"),
+    ("다이소) 강아지 드레스 5,000", "유아동/반려"),
+    ("네이버) 따봉베베 매직샌드 모래놀이 세트 유아", "유아동/반려"),
+    ("구글기프트카드 5만원/10만원권", "도서/티켓"),
+    ("다이소 날개형 독서대 3000원", "도서/티켓"),
+    ("카카오페이) CGV 2D 8천원 쿠폰", "도서/티켓"),
+    ("AHC 마스터즈 에어리치 선스틱 14g", "뷰티/미용"),
+    ("비욘드 토탈 리커버리 크리미 바디워시", "뷰티/미용"),
+    ("아로마티카 제스티 핸드 솝 300ml", "뷰티/미용"),
+    ("포트메리온 보타닉가든 라자냐 접시", "생활/주방"),
+    ("하겐다즈 파인트 3개 골라담기", "식품"),
+    ("이마트 천안점) 인스탁스 미니 리플레이", "디지털/PC"),
 ]:
     check(f"제목 키워드: {title[:18]}", detect_category(title), want)
 

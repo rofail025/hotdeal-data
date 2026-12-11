@@ -30,6 +30,10 @@ NO_RE = re.compile(r"[?&]no=(\d+)")
 PC_LIST = "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu"
 MOBILE_LIST = "https://m.ppomppu.co.kr/new/bbs_list.php?id=ppomppu"
 RSS = "https://www.ppomppu.co.kr/rss.php?id=ppomppu"
+# 뽐뿌 사이트가 직접 고른 HOT/인기글 모음. category=1 이 "인기글" 탭이고,
+# 뽐뿌게시판 글은 tr.baseList[data-bbs_id=ppomppu] 로 섞여 들어옵니다.
+HOT_POPULAR = "https://www.ppomppu.co.kr/hot.php?category=1"
+HOT_POPULAR_PAGE2 = "https://www.ppomppu.co.kr/hot.php?category=1&page=2"
 
 VIEW = "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no={no}"
 THUMB = "https://cdn4.ppomppu.co.kr/zboard/data/_thumb/ppomppu/{last}/small_{no}.jpg"
@@ -56,6 +60,7 @@ class PpomppuSource(BaseSource):
     key = "ppomppu"
     label = "뽐뿌"
     list_urls = (PC_LIST, MOBILE_LIST, RSS)
+    popular_urls = (HOT_POPULAR, HOT_POPULAR_PAGE2)
     # 리더 프록시는 뽐뿌도 403 이라 직접 요청만 씁니다.
     use_jina = False
     referer = "https://www.google.com/"
@@ -148,6 +153,51 @@ class PpomppuSource(BaseSource):
                     raw_category=_category(clean(names.get_text(" "))) if names else None,
                     mall="",
                     category="",
+                )
+            )
+        return deals
+
+    # ------------------------------------------------------------------ #
+    def parse_popular(self, html: str, url: str) -> list[Deal]:
+        """hot.php(인기글) 안에서 뽐뿌게시판 줄만 꺼냅니다.
+
+        hot.php 는 여러 게시판의 인기글을 한 표에 섞어 보여 주고, 각 줄에
+        `data-bbs_id` 가 붙습니다.  같은 목록 마크업(tr.baseList)이지만 제목
+        링크가 빈 껍데기 하나 + 실제 제목 하나로 두 번 나오므로 글자가 있는
+        쪽을 골라야 합니다.
+        """
+        s = soup_of(html)
+        deals: list[Deal] = []
+        for row in s.select("tr.baseList"):
+            if (row.get("data-bbs_id") or "") != self.key:
+                continue
+            title_a = next((a for a in row.select("a.baseList-title")
+                            if clean(a.get_text(" "))), None)
+            if not title_a:
+                continue
+            title = clean(title_a.get_text(" "))
+            href = title_a.get("href") or ""
+            m = NO_RE.search(href)
+            no = m.group(1) if m else (row.get("data-bbs_no") or "").strip()
+            if not no or not title:
+                continue
+            # 첫 board_date 칸이 등록일, 그다음이 추천/조회 수입니다.
+            date_td = row.select_one("td.board_date")
+            posted = parse_when(clean(date_td.get_text())) if date_td else None
+            img = row.select_one("a.baseList-thumb img")
+            thumb = img_url(url, img.get("src")) if img else None
+            deals.append(
+                Deal(
+                    source=self.key,
+                    source_label=self.label,
+                    native_id=no,
+                    title=title,
+                    url=view_url(no),
+                    thumbnail=thumb or thumb_for(no),
+                    posted_at=posted or now_kst().replace(tzinfo=None),
+                    mall="",
+                    category="",
+                    is_popular=True,
                 )
             )
         return deals

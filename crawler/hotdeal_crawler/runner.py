@@ -134,6 +134,9 @@ def merge_with_previous(deals: list[Deal], previous: list[dict],
                 posted_at=posted.replace(tzinfo=None) if posted else None,
                 crawled_at=now_kst(),
                 raw_category=raw.get("raw_category"),
+                # 인기 피드가 잠깐 막혀도 모아 둔 인기글이 사라지지 않도록
+                # 이월된 글의 인기 표시는 유지합니다(최신순 상한으로 서서히 빠짐).
+                is_popular=bool(raw.get("is_popular")),
             )
         except KeyError:
             continue
