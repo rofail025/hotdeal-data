@@ -215,7 +215,7 @@ class BaseSource:
             return (d.posted_at is not None, d.posted_at or now_kst())
 
         unique.sort(key=newest, reverse=True)
-        if self.popular_urls:
+        if any(d.is_popular for d in unique):
             # 인기 피드는 일반 목록과 별개로 넉넉히 남깁니다.  그래야 인기글이
             # 일반 목록 상한(limit)에 밀려 사라지지 않습니다.
             popular = [d for d in unique if d.is_popular]
