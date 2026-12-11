@@ -53,6 +53,17 @@ jobs:
           # 스케줄이 겹쳐 원격이 먼저 움직였을 때를 대비해 한 번 더 시도합니다.
           git push || { git pull --rebase --autostash && git push; }
 
+      - name: 키워드 푸시 알림
+        continue-on-error: true
+        env:
+          PYTHONUNBUFFERED: "1"
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}
+        run: python crawler/notify_push.py --window-minutes 60
+
       - name: 요약
         if: always()
         run: |
