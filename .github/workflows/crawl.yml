@@ -1,10 +1,9 @@
 name: 핫딜 수집 (5분마다)
 
 on:
-  schedule:
-    # GitHub 의 cron 은 UTC 기준입니다. 5분마다 실행 (실제로는 몇 분 늦게 시작될 수 있어요)
-    - cron: "*/5 * * * *"
-  workflow_dispatch: {} # 저장소 → Actions 탭에서 수동 실행
+  # GitHub 의 자체 schedule 은 끕니다. cron-job.org 가 5분마다 workflow_dispatch 로 호출합니다.
+  # (schedule 과 workflow_dispatch 가 몇 초 차이로 겹치면 data/*.json 커밋이 충돌해 실패했습니다)
+  workflow_dispatch: {} # cron-job.org 및 저장소 → Actions 탭에서 수동 실행
 
 concurrency:
   group: hotdeal-crawl
@@ -50,8 +49,9 @@ jobs:
             exit 0
           fi
           git commit -m "chore: 핫딜 갱신 $(date -u '+%Y-%m-%d %H:%M UTC')"
-          # 스케줄이 겹쳐 원격이 먼저 움직였을 때를 대비해 한 번 더 시도합니다.
-          git push || { git pull --rebase --autostash && git push; }
+          # 실행이 겹쳐 원격이 먼저 움직였을 때는 rebase 하지 않고 이번 푸시만 건너뜁니다.
+          # (다음 5분 실행이 최신 상태에서 다시 수집합니다)
+          git push || echo "원격에 이미 최신 커밋이 반영되어 있어 이번 푸시는 건너뜁니다."
 
       - name: 키워드 푸시 알림
         continue-on-error: true
