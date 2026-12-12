@@ -1,29 +1,29 @@
 {
- "updated_at": "2026-12-13T02:20:45+09:00",
- "total": 1412,
+ "updated_at": "2026-12-13T02:27:18+09:00",
+ "total": 1413,
  "sources_total": 9,
- "sources_ok": 9,
- "sources_failed": 0,
+ "sources_ok": 6,
+ "sources_failed": 3,
  "sources": [
   {
    "name": "ppomppu",
    "label": "뽐뿌",
-   "status": "ok",
-   "count": 29,
-   "method": "direct",
+   "status": "error",
+   "count": 0,
+   "method": null,
    "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu",
-   "error": null,
-   "elapsed": 2.89
+   "error": "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu → HTTP 200 | https://m.ppomppu.co.kr/new/bbs_list.php?id=ppomppu → HTTP 200 | https://www.ppomppu.co.kr/rss.php?id=ppomppu → HTTP 200",
+   "elapsed": 2.0
   },
   {
    "name": "ruliweb",
    "label": "루리웹",
-   "status": "ok",
-   "count": 43,
-   "method": "direct",
+   "status": "error",
+   "count": 0,
+   "method": null,
    "url": "https://bbs.ruliweb.com/market/board/1020",
-   "error": null,
-   "elapsed": 2.35
+   "error": "https://bbs.ruliweb.com/market/board/1020 → Timeout: Failed to perform, curl: (28) Connection timed out after 25001 milliseconds. See https://curl.se/libcurl/c/libcurl-error / jina: HTTP 401 {\"data\":null,\"code\":401,\"name\":\"AuthenticationRequiredError\",\"status\":40103,\"message\":\"You have been blocked from perfor | popular https://bbs.ruliweb.com/market/board/1020?view_best=1 → Timeout: Failed to perform, curl: (28) Connection timed out after 25001 milliseconds. See https://curl.se/libcurl/c/libcurl-error / jina: HTTP 401 {\"data\":null,\"code\":401,\"name\":\"AuthenticationRequiredError\",\"status\":40103,\"message\":\"You have been blocked from perfor",
+   "elapsed": 102.62
   },
   {
    "name": "clien",
@@ -33,37 +33,37 @@
    "method": "direct",
    "url": "https://www.clien.net/service/board/jirum",
    "error": null,
-   "elapsed": 0.66
+   "elapsed": 0.64
   },
   {
    "name": "arca",
    "label": "아카라이브",
    "status": "ok",
    "count": 45,
-   "method": "jina",
+   "method": "direct",
    "url": "https://arca.live/b/hotdeal",
    "error": null,
-   "elapsed": 3.87
+   "elapsed": 0.68
   },
   {
    "name": "dogdrip",
    "label": "개드립",
-   "status": "ok",
-   "count": 21,
-   "method": "direct",
+   "status": "error",
+   "count": 0,
+   "method": null,
    "url": "https://www.dogdrip.net/hotdeal",
-   "error": null,
-   "elapsed": 0.25
+   "error": "https://www.dogdrip.net/hotdeal → HTTP 403 / jina: HTTP 401 {\"data\":null,\"code\":401,\"name\":\"AuthenticationRequiredError\",\"status\":40103,\"message\":\"You have been blocked from perfor",
+   "elapsed": 0.18
   },
   {
    "name": "eomisae",
    "label": "어미새",
    "status": "ok",
-   "count": 59,
+   "count": 60,
    "method": "direct",
    "url": "https://eomisae.co.kr/rt/rss",
    "error": null,
-   "elapsed": 1.93
+   "elapsed": 1.64
   },
   {
    "name": "mamibebe",
@@ -73,7 +73,7 @@
    "method": "direct",
    "url": "https://apis.naver.com/cafe-web/cafe2/ArticleListV2dot1.json?search.clubid=29434212&search.menuid=2&search.page=1&search.perPage=50",
    "error": null,
-   "elapsed": 1.66
+   "elapsed": 1.3
   },
   {
    "name": "dcinside",
@@ -83,7 +83,7 @@
    "method": "direct",
    "url": "https://gall.dcinside.com/mgallery/board/lists/?id=hotdeal1&page=1",
    "error": null,
-   "elapsed": 4.09
+   "elapsed": 2.85
   },
   {
    "name": "moyoplan",
@@ -93,7 +93,7 @@
    "method": "direct",
    "url": "https://moyoplan.com/plans/themes/hot-plans",
    "error": null,
-   "elapsed": 1.47
+   "elapsed": 1.36
   }
  ]
 }
