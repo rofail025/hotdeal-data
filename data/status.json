@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12T22:30:53+09:00",
+ "updated_at": "2026-12-12T22:35:39+09:00",
  "total": 1299,
  "sources_total": 9,
  "sources_ok": 9,
@@ -9,11 +9,11 @@
    "name": "ppomppu",
    "label": "뽐뿌",
    "status": "ok",
-   "count": 34,
+   "count": 35,
    "method": "direct",
    "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu",
    "error": null,
-   "elapsed": 3.23
+   "elapsed": 3.07
   },
   {
    "name": "ruliweb",
@@ -23,7 +23,7 @@
    "method": "direct",
    "url": "https://bbs.ruliweb.com/market/board/1020",
    "error": null,
-   "elapsed": 1.52
+   "elapsed": 1.18
   },
   {
    "name": "clien",
@@ -33,17 +33,17 @@
    "method": "direct",
    "url": "https://www.clien.net/service/board/jirum",
    "error": null,
-   "elapsed": 0.84
+   "elapsed": 0.83
   },
   {
    "name": "arca",
    "label": "아카라이브",
    "status": "ok",
-   "count": 50,
+   "count": 49,
    "method": "jina",
    "url": "https://arca.live/b/hotdeal",
    "error": null,
-   "elapsed": 4.11
+   "elapsed": 5.74
   },
   {
    "name": "dogdrip",
@@ -53,7 +53,7 @@
    "method": "direct",
    "url": "https://www.dogdrip.net/hotdeal",
    "error": null,
-   "elapsed": 0.35
+   "elapsed": 0.32
   },
   {
    "name": "eomisae",
@@ -63,7 +63,7 @@
    "method": "direct",
    "url": "https://eomisae.co.kr/rt/rss",
    "error": null,
-   "elapsed": 2.4
+   "elapsed": 2.2
   },
   {
    "name": "mamibebe",
@@ -73,7 +73,7 @@
    "method": "direct",
    "url": "https://apis.naver.com/cafe-web/cafe2/ArticleListV2dot1.json?search.clubid=29434212&search.menuid=2&search.page=1&search.perPage=50",
    "error": null,
-   "elapsed": 1.55
+   "elapsed": 1.81
   },
   {
    "name": "dcinside",
@@ -83,7 +83,7 @@
    "method": "direct",
    "url": "https://gall.dcinside.com/mgallery/board/lists/?id=hotdeal1&page=1",
    "error": null,
-   "elapsed": 4.47
+   "elapsed": 4.63
   },
   {
    "name": "moyoplan",
@@ -93,7 +93,7 @@
    "method": "direct",
    "url": "https://moyoplan.com/plans/themes/hot-plans",
    "error": null,
-   "elapsed": 1.87
+   "elapsed": 1.84
   }
  ]
 }
