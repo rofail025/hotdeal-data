@@ -23,6 +23,11 @@ _NOISE_SOURCES = {"dcinside", "ppomppu"}
 MERGED_FILE = "deals.json"
 STATUS_FILE = "status.json"
 
+# 보관 상한(최신순). 1,500개(약 0.9MB)에서 3,000개(약 1.8MB)로 늘렸습니다.
+# 사이트는 이 파일을 GitHub Raw 에서 그대로 읽어 가므로, 모바일 첫 로딩과
+# 보관량의 균형점으로 3,000개를 씁니다.
+DEFAULT_CAP = 3000
+
 
 def normalize_deal(deal: Deal) -> Deal:
     price_text, price_num, currency = parse_price(deal.price_text, deal.title)
@@ -166,7 +171,7 @@ def _preserve_list_times(deals: list[Deal], previous: list[dict]) -> int:
 
 
 def merge_with_previous(deals: list[Deal], previous: list[dict],
-                        keep_hours: Optional[int] = None, cap: int = 1500,
+                        keep_hours: Optional[int] = None, cap: int = DEFAULT_CAP,
                         allowed_sources: Optional[set[str]] = None) -> list[Deal]:
     """Keep older posts that fell off the front page, so the list stays full.
 
@@ -233,7 +238,7 @@ def write_outputs(
     results: list[SourceResult],
     out_dir: Path,
     merge: bool = True,
-    cap: int = 1500,
+    cap: int = DEFAULT_CAP,
     keep_hours: Optional[int] = None,
 ) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
