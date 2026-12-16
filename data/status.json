@@ -1,19 +1,19 @@
 {
- "updated_at": "2026-12-17T06:25:47+09:00",
+ "updated_at": "2026-12-17T06:30:55+09:00",
  "total": 2472,
  "sources_total": 9,
- "sources_ok": 9,
- "sources_failed": 0,
+ "sources_ok": 8,
+ "sources_failed": 1,
  "sources": [
   {
    "name": "ppomppu",
    "label": "뽐뿌",
    "status": "ok",
-   "count": 38,
+   "count": 37,
    "method": "direct",
    "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu",
    "error": null,
-   "elapsed": 3.82
+   "elapsed": 3.34
   },
   {
    "name": "ruliweb",
@@ -33,17 +33,17 @@
    "method": "direct",
    "url": "https://www.clien.net/service/board/jirum",
    "error": null,
-   "elapsed": 0.69
+   "elapsed": 0.61
   },
   {
    "name": "arca",
    "label": "아카라이브",
-   "status": "ok",
-   "count": 46,
+   "status": "empty",
+   "count": 0,
    "method": "jina",
    "url": "https://arca.live/b/hotdeal",
-   "error": null,
-   "elapsed": 3.72
+   "error": "게시글을 찾지 못했습니다 (마크업 변경 의심)",
+   "elapsed": 3.65
   },
   {
    "name": "dogdrip",
@@ -53,7 +53,7 @@
    "method": "direct",
    "url": "https://www.dogdrip.net/hotdeal",
    "error": null,
-   "elapsed": 0.41
+   "elapsed": 0.35
   },
   {
    "name": "eomisae",
@@ -63,7 +63,7 @@
    "method": "direct",
    "url": "https://eomisae.co.kr/rt/rss",
    "error": null,
-   "elapsed": 2.66
+   "elapsed": 2.45
   },
   {
    "name": "mamibebe",
@@ -73,7 +73,7 @@
    "method": "direct",
    "url": "https://apis.naver.com/cafe-web/cafe2/ArticleListV2dot1.json?search.clubid=29434212&search.menuid=2&search.page=1&search.perPage=50",
    "error": null,
-   "elapsed": 1.99
+   "elapsed": 1.78
   },
   {
    "name": "dcinside",
@@ -83,7 +83,7 @@
    "method": "direct",
    "url": "https://gall.dcinside.com/mgallery/board/lists/?id=hotdeal1&page=1",
    "error": null,
-   "elapsed": 9.17
+   "elapsed": 3.65
   },
   {
    "name": "moyoplan",
@@ -93,7 +93,7 @@
    "method": "direct",
    "url": "https://moyoplan.com/plans/themes/hot-plans",
    "error": null,
-   "elapsed": 1.91
+   "elapsed": 1.93
   }
  ]
 }
