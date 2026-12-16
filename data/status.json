@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-16T22:40:48+09:00",
- "total": 2321,
+ "updated_at": "2026-12-16T22:45:50+09:00",
+ "total": 2323,
  "sources_total": 9,
  "sources_ok": 8,
  "sources_failed": 1,
@@ -9,11 +9,11 @@
    "name": "ppomppu",
    "label": "뽐뿌",
    "status": "ok",
-   "count": 35,
+   "count": 33,
    "method": "direct",
    "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu",
    "error": null,
-   "elapsed": 3.19
+   "elapsed": 3.52
   },
   {
    "name": "ruliweb",
@@ -23,7 +23,7 @@
    "method": "direct",
    "url": "https://bbs.ruliweb.com/market/board/1020",
    "error": null,
-   "elapsed": 3.59
+   "elapsed": 2.39
   },
   {
    "name": "clien",
@@ -33,7 +33,7 @@
    "method": "direct",
    "url": "https://www.clien.net/service/board/jirum",
    "error": null,
-   "elapsed": 0.7
+   "elapsed": 0.99
   },
   {
    "name": "arca",
@@ -43,7 +43,7 @@
    "method": null,
    "url": "https://arca.live/b/hotdeal",
    "error": "https://arca.live/b/hotdeal → HTTP 403 / jina: HTTP 403 {\"data\":null,\"code\":403,\"name\":\"AbuseAlleviationError\",\"status\":40305,\"message\":\"Anonymous access to domain arca.live bl | popular https://arca.live/b/hotdeal?mode=best → HTTP 403 / jina: HTTP 403 {\"data\":null,\"code\":403,\"name\":\"AbuseAlleviationError\",\"status\":40305,\"message\":\"Anonymous access to domain arca.live bl",
-   "elapsed": 3.48
+   "elapsed": 3.38
   },
   {
    "name": "dogdrip",
@@ -63,7 +63,7 @@
    "method": "direct",
    "url": "https://eomisae.co.kr/rt/rss",
    "error": null,
-   "elapsed": 2.28
+   "elapsed": 2.61
   },
   {
    "name": "mamibebe",
@@ -73,7 +73,7 @@
    "method": "direct",
    "url": "https://apis.naver.com/cafe-web/cafe2/ArticleListV2dot1.json?search.clubid=29434212&search.menuid=2&search.page=1&search.perPage=50",
    "error": null,
-   "elapsed": 1.8
+   "elapsed": 1.56
   },
   {
    "name": "dcinside",
@@ -83,7 +83,7 @@
    "method": "direct",
    "url": "https://gall.dcinside.com/mgallery/board/lists/?id=hotdeal1&page=1",
    "error": null,
-   "elapsed": 3.6
+   "elapsed": 6.33
   },
   {
    "name": "moyoplan",
@@ -93,7 +93,7 @@
    "method": "direct",
    "url": "https://moyoplan.com/plans/themes/hot-plans",
    "error": null,
-   "elapsed": 1.64
+   "elapsed": 1.94
   }
  ]
 }
