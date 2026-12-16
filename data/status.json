@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-16T20:20:47+09:00",
- "total": 2232,
+ "updated_at": "2026-12-16T20:25:42+09:00",
+ "total": 2235,
  "sources_total": 9,
  "sources_ok": 9,
  "sources_failed": 0,
@@ -9,11 +9,11 @@
    "name": "ppomppu",
    "label": "뽐뿌",
    "status": "ok",
-   "count": 35,
+   "count": 37,
    "method": "direct",
    "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu",
    "error": null,
-   "elapsed": 3.01
+   "elapsed": 4.08
   },
   {
    "name": "ruliweb",
@@ -23,7 +23,7 @@
    "method": "direct",
    "url": "https://bbs.ruliweb.com/market/board/1020",
    "error": null,
-   "elapsed": 1.11
+   "elapsed": 1.31
   },
   {
    "name": "clien",
@@ -33,17 +33,17 @@
    "method": "direct",
    "url": "https://www.clien.net/service/board/jirum",
    "error": null,
-   "elapsed": 0.66
+   "elapsed": 0.84
   },
   {
    "name": "arca",
    "label": "아카라이브",
    "status": "ok",
-   "count": 48,
+   "count": 49,
    "method": "jina",
    "url": "https://arca.live/b/hotdeal",
    "error": null,
-   "elapsed": 3.8
+   "elapsed": 3.75
   },
   {
    "name": "dogdrip",
@@ -59,11 +59,11 @@
    "name": "eomisae",
    "label": "어미새",
    "status": "ok",
-   "count": 52,
+   "count": 54,
    "method": "direct",
    "url": "https://eomisae.co.kr/rt/rss",
    "error": null,
-   "elapsed": 2.23
+   "elapsed": 2.42
   },
   {
    "name": "mamibebe",
@@ -73,7 +73,7 @@
    "method": "direct",
    "url": "https://apis.naver.com/cafe-web/cafe2/ArticleListV2dot1.json?search.clubid=29434212&search.menuid=2&search.page=1&search.perPage=50",
    "error": null,
-   "elapsed": 1.78
+   "elapsed": 1.83
   },
   {
    "name": "dcinside",
@@ -83,7 +83,7 @@
    "method": "direct",
    "url": "https://gall.dcinside.com/mgallery/board/lists/?id=hotdeal1&page=1",
    "error": null,
-   "elapsed": 3.88
+   "elapsed": 4.22
   },
   {
    "name": "moyoplan",
@@ -93,7 +93,7 @@
    "method": "direct",
    "url": "https://moyoplan.com/plans/themes/hot-plans",
    "error": null,
-   "elapsed": 2.1
+   "elapsed": 1.79
   }
  ]
 }
