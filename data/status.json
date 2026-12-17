@@ -1,29 +1,29 @@
 {
- "updated_at": "2026-12-17T15:35:42+09:00",
- "total": 2855,
+ "updated_at": "2026-12-17T15:40:43+09:00",
+ "total": 2856,
  "sources_total": 9,
- "sources_ok": 9,
- "sources_failed": 0,
+ "sources_ok": 8,
+ "sources_failed": 1,
  "sources": [
   {
    "name": "ppomppu",
    "label": "뽐뿌",
    "status": "ok",
-   "count": 27,
+   "count": 28,
    "method": "direct",
    "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu",
    "error": null,
-   "elapsed": 3.63
+   "elapsed": 3.4
   },
   {
    "name": "ruliweb",
    "label": "루리웹",
-   "status": "ok",
-   "count": 28,
+   "status": "empty",
+   "count": 0,
    "method": "direct",
    "url": "https://bbs.ruliweb.com/market/board/1020",
-   "error": null,
-   "elapsed": 4.01
+   "error": "게시글을 찾지 못했습니다 (마크업 변경 의심)",
+   "elapsed": 0.82
   },
   {
    "name": "clien",
@@ -33,17 +33,17 @@
    "method": "direct",
    "url": "https://www.clien.net/service/board/jirum",
    "error": null,
-   "elapsed": 0.84
+   "elapsed": 0.62
   },
   {
    "name": "arca",
    "label": "아카라이브",
    "status": "ok",
-   "count": 48,
+   "count": 47,
    "method": "jina",
    "url": "https://arca.live/b/hotdeal",
    "error": null,
-   "elapsed": 3.91
+   "elapsed": 3.9
   },
   {
    "name": "dogdrip",
@@ -53,7 +53,7 @@
    "method": "direct",
    "url": "https://www.dogdrip.net/hotdeal",
    "error": null,
-   "elapsed": 0.31
+   "elapsed": 0.36
   },
   {
    "name": "eomisae",
@@ -63,7 +63,7 @@
    "method": "direct",
    "url": "https://eomisae.co.kr/rt/rss",
    "error": null,
-   "elapsed": 2.43
+   "elapsed": 2.45
   },
   {
    "name": "mamibebe",
@@ -83,7 +83,7 @@
    "method": "direct",
    "url": "https://gall.dcinside.com/mgallery/board/lists/?id=hotdeal1&page=1",
    "error": null,
-   "elapsed": 4.19
+   "elapsed": 4.1
   },
   {
    "name": "moyoplan",
@@ -93,7 +93,7 @@
    "method": "direct",
    "url": "https://moyoplan.com/plans/themes/hot-plans",
    "error": null,
-   "elapsed": 1.89
+   "elapsed": 1.9
   }
  ]
 }
