@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T21:56:01+09:00",
+ "updated_at": "2026-12-17T22:01:22+09:00",
  "total": 3000,
  "sources_total": 9,
  "sources_ok": 9,
@@ -13,17 +13,17 @@
    "method": "direct",
    "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu",
    "error": null,
-   "elapsed": 3.01
+   "elapsed": 3.12
   },
   {
    "name": "ruliweb",
    "label": "루리웹",
    "status": "ok",
-   "count": 41,
+   "count": 42,
    "method": "direct",
    "url": "https://bbs.ruliweb.com/market/board/1020",
    "error": null,
-   "elapsed": 8.42
+   "elapsed": 1.29
   },
   {
    "name": "clien",
@@ -33,17 +33,17 @@
    "method": "direct",
    "url": "https://www.clien.net/service/board/jirum",
    "error": null,
-   "elapsed": 0.84
+   "elapsed": 0.61
   },
   {
    "name": "arca",
    "label": "아카라이브",
    "status": "ok",
-   "count": 26,
+   "count": 51,
    "method": "jina",
    "url": "https://arca.live/b/hotdeal",
    "error": null,
-   "elapsed": 3.63
+   "elapsed": 3.75
   },
   {
    "name": "dogdrip",
@@ -53,17 +53,17 @@
    "method": "direct",
    "url": "https://www.dogdrip.net/hotdeal",
    "error": null,
-   "elapsed": 0.36
+   "elapsed": 0.34
   },
   {
    "name": "eomisae",
    "label": "어미새",
    "status": "ok",
-   "count": 59,
+   "count": 58,
    "method": "direct",
    "url": "https://eomisae.co.kr/rt/rss",
    "error": null,
-   "elapsed": 2.37
+   "elapsed": 2.16
   },
   {
    "name": "mamibebe",
@@ -73,7 +73,7 @@
    "method": "direct",
    "url": "https://apis.naver.com/cafe-web/cafe2/ArticleListV2dot1.json?search.clubid=29434212&search.menuid=2&search.page=1&search.perPage=50",
    "error": null,
-   "elapsed": 1.91
+   "elapsed": 2.15
   },
   {
    "name": "dcinside",
@@ -83,7 +83,7 @@
    "method": "direct",
    "url": "https://gall.dcinside.com/mgallery/board/lists/?id=hotdeal1&page=1",
    "error": null,
-   "elapsed": 7.83
+   "elapsed": 7.4
   },
   {
    "name": "moyoplan",
@@ -93,7 +93,7 @@
    "method": "direct",
    "url": "https://moyoplan.com/plans/themes/hot-plans",
    "error": null,
-   "elapsed": 1.74
+   "elapsed": 1.73
   }
  ]
 }
