@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T17:45:52+09:00",
+ "updated_at": "2026-12-22T17:52:48+09:00",
  "total": 3000,
  "sources_total": 9,
  "sources_ok": 8,
@@ -8,22 +8,22 @@
   {
    "name": "ppomppu",
    "label": "뽐뿌",
-   "status": "ok",
-   "count": 33,
-   "method": "direct",
+   "status": "error",
+   "count": 0,
+   "method": null,
    "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu",
-   "error": null,
-   "elapsed": 2.99
+   "error": "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu → HTTP 200 | https://m.ppomppu.co.kr/new/bbs_list.php?id=ppomppu → HTTP 200 | https://www.ppomppu.co.kr/rss.php?id=ppomppu → HTTP 200",
+   "elapsed": 2.07
   },
   {
    "name": "ruliweb",
    "label": "루리웹",
    "status": "ok",
-   "count": 41,
-   "method": "direct",
+   "count": 42,
+   "method": "jina",
    "url": "https://bbs.ruliweb.com/market/board/1020",
    "error": null,
-   "elapsed": 1.12
+   "elapsed": 104.39
   },
   {
    "name": "clien",
@@ -33,17 +33,17 @@
    "method": "direct",
    "url": "https://www.clien.net/service/board/jirum",
    "error": null,
-   "elapsed": 0.57
+   "elapsed": 0.64
   },
   {
    "name": "arca",
    "label": "아카라이브",
-   "status": "empty",
-   "count": 0,
-   "method": "jina",
+   "status": "ok",
+   "count": 48,
+   "method": "direct",
    "url": "https://arca.live/b/hotdeal",
-   "error": "게시글을 찾지 못했습니다 (마크업 변경 의심)",
-   "elapsed": 3.82
+   "error": null,
+   "elapsed": 5.27
   },
   {
    "name": "dogdrip",
@@ -53,7 +53,7 @@
    "method": "direct",
    "url": "https://www.dogdrip.net/hotdeal",
    "error": null,
-   "elapsed": 0.31
+   "elapsed": 0.25
   },
   {
    "name": "eomisae",
@@ -63,7 +63,7 @@
    "method": "direct",
    "url": "https://eomisae.co.kr/rt/rss",
    "error": null,
-   "elapsed": 2.34
+   "elapsed": 1.91
   },
   {
    "name": "mamibebe",
@@ -73,7 +73,7 @@
    "method": "direct",
    "url": "https://apis.naver.com/cafe-web/cafe2/ArticleListV2dot1.json?search.clubid=29434212&search.menuid=2&search.page=1&search.perPage=50",
    "error": null,
-   "elapsed": 1.57
+   "elapsed": 1.48
   },
   {
    "name": "dcinside",
@@ -83,7 +83,7 @@
    "method": "direct",
    "url": "https://gall.dcinside.com/mgallery/board/lists/?id=hotdeal1&page=1",
    "error": null,
-   "elapsed": 3.86
+   "elapsed": 3.55
   },
   {
    "name": "moyoplan",
@@ -93,7 +93,7 @@
    "method": "direct",
    "url": "https://moyoplan.com/plans/themes/hot-plans",
    "error": null,
-   "elapsed": 1.63
+   "elapsed": 1.4
   }
  ]
 }
