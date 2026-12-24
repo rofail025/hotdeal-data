@@ -1,19 +1,19 @@
 {
- "updated_at": "2026-12-24T19:27:38+09:00",
+ "updated_at": "2026-12-24T19:32:29+09:00",
  "total": 3000,
  "sources_total": 9,
- "sources_ok": 8,
- "sources_failed": 1,
+ "sources_ok": 9,
+ "sources_failed": 0,
  "sources": [
   {
    "name": "ppomppu",
    "label": "뽐뿌",
-   "status": "error",
-   "count": 0,
-   "method": null,
+   "status": "ok",
+   "count": 28,
+   "method": "direct",
    "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu",
-   "error": "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu → HTTP 200 | https://m.ppomppu.co.kr/new/bbs_list.php?id=ppomppu → HTTP 200 | https://www.ppomppu.co.kr/rss.php?id=ppomppu → HTTP 200",
-   "elapsed": 2.01
+   "error": null,
+   "elapsed": 3.21
   },
   {
    "name": "ruliweb",
@@ -23,7 +23,7 @@
    "method": "jina",
    "url": "https://bbs.ruliweb.com/market/board/1020",
    "error": null,
-   "elapsed": 103.42
+   "elapsed": 103.22
   },
   {
    "name": "clien",
@@ -33,17 +33,17 @@
    "method": "direct",
    "url": "https://www.clien.net/service/board/jirum",
    "error": null,
-   "elapsed": 0.55
+   "elapsed": 0.76
   },
   {
    "name": "arca",
    "label": "아카라이브",
    "status": "ok",
-   "count": 47,
-   "method": "direct",
+   "count": 46,
+   "method": "jina",
    "url": "https://arca.live/b/hotdeal",
    "error": null,
-   "elapsed": 0.72
+   "elapsed": 5.19
   },
   {
    "name": "dogdrip",
@@ -63,7 +63,7 @@
    "method": "direct",
    "url": "https://eomisae.co.kr/rt/rss",
    "error": null,
-   "elapsed": 1.69
+   "elapsed": 2.45
   },
   {
    "name": "mamibebe",
@@ -73,7 +73,7 @@
    "method": "direct",
    "url": "https://apis.naver.com/cafe-web/cafe2/ArticleListV2dot1.json?search.clubid=29434212&search.menuid=2&search.page=1&search.perPage=50",
    "error": null,
-   "elapsed": 1.43
+   "elapsed": 1.71
   },
   {
    "name": "dcinside",
@@ -83,7 +83,7 @@
    "method": "direct",
    "url": "https://gall.dcinside.com/mgallery/board/lists/?id=hotdeal1&page=1",
    "error": null,
-   "elapsed": 2.72
+   "elapsed": 3.99
   },
   {
    "name": "moyoplan",
@@ -93,7 +93,7 @@
    "method": "direct",
    "url": "https://moyoplan.com/plans/themes/hot-plans",
    "error": null,
-   "elapsed": 1.45
+   "elapsed": 1.91
   }
  ]
 }
