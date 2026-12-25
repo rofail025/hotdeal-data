@@ -22,7 +22,7 @@ class SourceBlocked(Exception):
     """Raised by a source when the site itself refuses the crawl (bot check / IP block)."""
 
 
-_FILL_FIELDS = ("thumbnail", "raw_category", "price_text", "price_num", "mall", "comments")
+_FILL_FIELDS = ("thumbnail", "thumb_checked", "raw_category", "price_text", "price_num", "mall", "comments")
 
 
 def _fill_missing(keep: Deal, other: Deal) -> None:

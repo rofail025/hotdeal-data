@@ -190,6 +190,34 @@ def merge_with_previous(deals: list[Deal], previous: list[dict],
     cutoff = now_kst() - timedelta(hours=keep_hours) if keep_hours else None
     _preserve_list_times(deals, previous)
     have = {d.url for d in deals} | {d.id for d in deals}
+
+    # 이번 회차에 목록에서 다시 긁힌 글은 썸네일·확인표시가 비어 있을 수 있습니다.
+    # 같은 글의 지난 회차 값(본문에서 채워 둔 썸네일·thumb_checked·말머리 등)을
+    # 살려 두어야 매 회차 새 글처럼 초기화되지 않습니다.
+    prev_index: dict[str, dict] = {}
+    for raw in previous:
+        for key in (raw.get("url"), raw.get("id")):
+            if key:
+                prev_index.setdefault(key, raw)
+    for deal in deals:
+        raw = prev_index.get(deal.url) or prev_index.get(deal.id)
+        if not raw:
+            continue
+        if not deal.thumbnail and raw.get("thumbnail"):
+            deal.thumbnail = raw["thumbnail"]
+        if not deal.thumb_checked and raw.get("thumb_checked"):
+            deal.thumb_checked = True
+        if not deal.raw_category and raw.get("raw_category"):
+            deal.raw_category = raw["raw_category"]
+        if not deal.price_text and raw.get("price_text"):
+            deal.price_text = raw["price_text"]
+        if deal.price_num is None and raw.get("price_num") is not None:
+            deal.price_num = raw["price_num"]
+        if not deal.mall and raw.get("mall"):
+            deal.mall = raw["mall"]
+        if deal.comments is None and raw.get("comments") is not None:
+            deal.comments = raw["comments"]
+
     extra: list[Deal] = []
     for raw in previous:
         url = raw.get("url")

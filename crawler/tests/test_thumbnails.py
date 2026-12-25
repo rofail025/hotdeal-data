@@ -152,6 +152,19 @@ def main() -> int:
     checks.append(("thumb_checked 이월", merged and merged[0].thumb_checked is True,
                    str(merged[0].thumb_checked) if merged else "없음"))
 
+    # 목록에서 다시 긁힌(new) 글도 지난 회차 썸네일·확인표시를 잇습니다.
+    fresh = deal("ruliweb", "110198", t0, thumbnail=None, checked=False)
+    prev_with_thumb = [{"id": "ruliweb-110198", "source": "ruliweb", "source_label": "루리웹",
+                        "title": "이월 글", "url": "https://example.com/ruliweb/110198",
+                        "thumbnail": "https://i2.ruliweb.com/img/26/12/25/x.webp",
+                        "thumb_checked": True, "raw_category": "음식",
+                        "posted_at": "2026-12-25T10:00:00+09:00"}]
+    merged2 = merge_with_previous([fresh], prev_with_thumb)
+    checks.append(("다시 긁힌 글도 썸네일 유지",
+                   merged2[0].thumbnail == "https://i2.ruliweb.com/img/26/12/25/x.webp"
+                   and merged2[0].thumb_checked is True and merged2[0].raw_category == "음식",
+                   f"{merged2[0].thumbnail} / {merged2[0].thumb_checked} / {merged2[0].raw_category}"))
+
     failed = 0
     for label, ok, detail in checks:
         failed += 0 if ok else 1
