@@ -20,6 +20,10 @@ from .sources import all_sources, get_sources, thumbnail_for
 # 잡담·뉴스·홍보 글이 섞이는 커뮤니티.  가격·할인 표지가 없는 잡글은 버립니다.
 _NOISE_SOURCES = {"dcinside", "ppomppu"}
 
+# 목록에 썸네일이 없어 본문을 열어야 하는 소스의 회차당 상한.
+# 5분 주기 크롤링이 길어지지 않게 조금씩, 대신 다음 회차에 이어서 채웁니다.
+_BACKFILL_BUDGET = {"dcinside": 12, "ruliweb": 10}
+
 MERGED_FILE = "deals.json"
 STATUS_FILE = "status.json"
 
@@ -223,6 +227,8 @@ def merge_with_previous(deals: list[Deal], previous: list[dict],
                 is_popular=bool(raw.get("is_popular")),
                 # 제목에 없는 종료 표기(원본 상태로 판단한 경우)를 위해 유지합니다.
                 is_ended=bool(raw.get("is_ended")),
+                # 본문까지 확인해서 썸네일이 없다고 판정한 글은 다시 열지 않습니다.
+                thumb_checked=bool(raw.get("thumb_checked")),
             )
         except KeyError:
             continue
@@ -234,12 +240,47 @@ def merge_with_previous(deals: list[Deal], previous: list[dict],
     return merged[:cap]
 
 
+def backfill_thumbnails(deals: list[Deal], budgets: Optional[dict[str, int]] = None,
+                        fetcher: Optional[Fetcher] = None) -> int:
+    """목록에 썸네일이 없는 글(디시인사이드·루리웹)의 본문을 열어 대표 이미지를 채웁니다.
+
+    새 글뿐 아니라 예전 회차에서 썸네일을 놓친 이월분도 최신순으로 조금씩 채워,
+    몇 회차 지나면 밀린 글이 모두 정리됩니다.
+    """
+    from .sources import dcinside as dc_mod, ruliweb as ruli_mod
+
+    budgets = budgets or _BACKFILL_BUDGET
+    handlers = (("dcinside", dc_mod.detail_thumbnail), ("ruliweb", ruli_mod.detail_thumbnail))
+    filled = 0
+    for source, handler in handlers:
+        budget = budgets.get(source, 0)
+        if not budget:
+            continue
+        candidates = [d for d in deals
+                      if d.source == source and not d.thumbnail and not d.thumb_checked]
+        if not candidates:
+            continue
+        candidates.sort(key=lambda d: (d.posted_at is not None, d.posted_at or datetime.min),
+                        reverse=True)
+        if fetcher is None:
+            fetcher = Fetcher(use_jina=True)
+        for deal in candidates[:budget]:
+            img, checked = handler(fetcher, deal)
+            if img:
+                deal.thumbnail = img
+                filled += 1
+            if checked:
+                deal.thumb_checked = True
+    return filled
+
+
 def write_outputs(
     results: list[SourceResult],
     out_dir: Path,
     merge: bool = True,
     cap: int = DEFAULT_CAP,
     keep_hours: Optional[int] = None,
+    backfill: bool = True,
 ) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     deals: list[Deal] = []
@@ -250,6 +291,12 @@ def write_outputs(
         previous = _load_previous(out_dir / MERGED_FILE)
         deals = merge_with_previous(deals, previous, keep_hours=keep_hours, cap=cap,
                                     allowed_sources={cls.key for cls in all_sources()})
+
+    # 디시인사이드·루리웹처럼 목록에 사진이 없는 글은 본문을 열어 썸네일을 채웁니다.
+    if backfill and merge:
+        filled_thumbs = backfill_thumbnails(deals)
+        if filled_thumbs:
+            print(f"  · 이월 글 썸네일 {filled_thumbs}개 보충", flush=True)
 
     # 이월된 딜을 포함해 전부 지금의 분류기로 다시 분류합니다.  그래야 예전에
     # "기타"로 저장됐던 글이, 키워드 사전을 늘린 뒤 다음 크롤링에서 바로 제

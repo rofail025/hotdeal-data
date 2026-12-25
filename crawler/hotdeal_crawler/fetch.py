@@ -133,6 +133,43 @@ class Fetcher:
         return FetchResult(url=url, status=0, error=last_err or "request failed")
 
     # ------------------------------------------------------------------ #
+    def get_markdown(self, url: str) -> FetchResult:
+        """리더 프록시에서 마크다운 본문을 받습니다.
+
+        본문 글의 이미지 주소는 HTML 모드에서 Cloudflare 챌린지에 걸리는 게시판
+        (루리웹 등)이 마크다운 모드에서는 `![...](이미지주소)` 로 잘 내려옵니다.
+        """
+        gap = 3.2 - (time.time() - self._jina_last)
+        if gap > 0:
+            time.sleep(gap)
+        self._jina_last = time.time()
+        headers = {
+            "Accept": "text/plain,*/*",
+            "User-Agent": DEFAULT_UA,
+        }
+        if self.jina_api_key:
+            headers["Authorization"] = f"Bearer {self.jina_api_key}"
+        try:
+            r = cffi_requests.get(
+                f"https://r.jina.ai/{url}",
+                headers=headers,
+                timeout=self.timeout + 40,
+                impersonate="chrome",
+            )
+            text = r.text
+            if r.status_code != 200:
+                return FetchResult(url=url, status=r.status_code,
+                                   error=f"HTTP {r.status_code} {text[:120]}")
+            low = text[:4000].lower()
+            if any(marker in low for marker in BLOCK_MARKERS):
+                return FetchResult(url=url, status=200, error="jina(md) hit a bot check")
+            if not text.strip():
+                return FetchResult(url=url, status=200, error="jina(md) returned empty text")
+            return FetchResult(url=url, text=text, status=200, method="jina-md")
+        except Exception as exc:  # noqa: BLE001
+            return FetchResult(url=url, status=0, error=f"{type(exc).__name__}: {str(exc)[:120]}")
+
+    # ------------------------------------------------------------------ #
     def _jina(self, url: str) -> FetchResult:
         # free tier allows ~20 requests/minute per IP
         gap = 3.2 - (time.time() - self._jina_last)

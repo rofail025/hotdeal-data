@@ -125,6 +125,10 @@ class BaseSource:
     # 여기서 모인 글은 is_popular=True 로 표시되어 사이트의 `인기` 탭에 함께 나옵니다.
     popular_urls: tuple[str, ...] = ()
     use_jina: bool = True          # allow the reader-proxy fallback
+    # 해외 IP 를 아예 막는 사이트(루리웹 등)는 직접 요청이 25초 타임아웃×2 로
+    # 50초씩 걸려 5분 주기 크롤링을 갉아먹습니다.  True 면 처음부터 리더 프록시만
+    # 씁니다.
+    force_jina: bool = False
     referer: Optional[str] = None
     headers: dict = {}
     native_patterns: tuple[str, ...] = ()
@@ -140,6 +144,7 @@ class BaseSource:
                 headers=self.headers,
                 referer=self.referer,
                 allow_jina=self.use_jina,
+                force_jina=self.force_jina,
             )
             if not res.ok:
                 errors.append(f"{url} → {res.error or ('HTTP %s' % res.status)}")
@@ -178,7 +183,7 @@ class BaseSource:
         # 자체 인기글/베스트 피드가 있는 게시판만 추가로 읽습니다.
         for url in self.popular_urls:
             res = fetcher.get(url, headers=self.headers, referer=self.referer,
-                              allow_jina=self.use_jina)
+                              allow_jina=self.use_jina, force_jina=self.force_jina)
             if not res.ok:
                 errors.append(f"popular {url} → {res.error or ('HTTP %s' % res.status)}")
                 continue

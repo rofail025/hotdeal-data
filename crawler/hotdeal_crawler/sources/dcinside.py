@@ -46,7 +46,8 @@ POPULAR = BASE + "/mgallery/board/lists/?id={gid}&exception_mode=recommend"
 VIEW = BASE + "/mgallery/board/view/?id={gid}&no={no}"
 
 # 사진 글이어도 본문을 이만큼만 열어 썸네일을 채웁니다(크롤링 부담 제한).
-MAX_THUMBNAILS = 8
+# 이번 회차에서 다 못 채운 사진 글은 runner 의 backfill 이 다음 회차부터 마저 채웁니다.
+MAX_THUMBNAILS = 16
 VIEW_DELAY = 0.15
 
 # 공지/설문/광고 줄의 말머리
@@ -261,6 +262,8 @@ class DcinsideSource(BaseSource):
                     mall="",
                     category="",
                     comments=comments,
+                    # 말머리에 사진 표시(icon_pic)가 없으면 본문을 열어 볼 필요가 없습니다.
+                    thumb_checked="pic" not in d_type,
                 )
             )
         return deals
@@ -301,5 +304,17 @@ class DcinsideSource(BaseSource):
                               referer=deal.url)
             if res.ok:
                 deal.thumbnail = image_from_view(res.text)
+                deal.thumb_checked = True     # 사진이 없는 글이어도 다시 안 엽니다
             if i + 1 < min(len(targets), MAX_THUMBNAILS):
                 time.sleep(VIEW_DELAY)
+
+
+def detail_thumbnail(fetcher, deal: Deal) -> tuple[str | None, bool]:
+    """이월된 글의 본문을 열어 썸네일을 찾습니다.  (썸네일, 확인완료 여부)"""
+    gid, _, no = deal.native_id.rpartition("-")
+    if not gid or not no:
+        return None, True
+    res = fetcher.get(view_url(gid, no), referer=deal.url)
+    if not res.ok:
+        return None, False
+    return image_from_view(res.text), True

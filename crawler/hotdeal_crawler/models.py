@@ -47,6 +47,9 @@ class Deal:
     # 숨기려면 이 표시가 필요합니다.  예전 deals.json 에는 없어도 되는 필드라
     # 기본값 False 로 두고, 읽을 때는 raw.get("is_ended") 로 받습니다.
     is_ended: bool = False
+    # 본문까지 열어 봤는데 대표 이미지가 없다는 것을 확인한 글(디시인사이드·루리웹).
+    # 다음 크롤링에서 같은 글의 본문을 다시 열지 않도록 표시해 둡니다.
+    thumb_checked: bool = False
 
     @property
     def id(self) -> str:
