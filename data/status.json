@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-26T20:51:10+09:00",
+ "updated_at": "2026-12-26T20:55:56+09:00",
  "total": 3000,
  "sources_total": 9,
  "sources_ok": 7,
@@ -13,7 +13,7 @@
    "method": null,
    "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu",
    "error": "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu → HTTP 200 | https://m.ppomppu.co.kr/new/bbs_list.php?id=ppomppu → HTTP 200 | https://www.ppomppu.co.kr/rss.php?id=ppomppu → HTTP 200",
-   "elapsed": 1.82
+   "elapsed": 2.91
   },
   {
    "name": "ruliweb",
@@ -23,7 +23,7 @@
    "method": null,
    "url": "https://bbs.ruliweb.com/market/board/1020",
    "error": "https://bbs.ruliweb.com/market/board/1020 → jina only / jina: HTTP 401 {\"data\":null,\"code\":401,\"name\":\"AuthenticationRequiredError\",\"status\":40103,\"message\":\"You have been blocked from perfor | popular https://bbs.ruliweb.com/market/board/1020?view_best=1 → jina only / jina: HTTP 401 {\"data\":null,\"code\":401,\"name\":\"AuthenticationRequiredError\",\"status\":40103,\"message\":\"You have been blocked from perfor",
-   "elapsed": 3.31
+   "elapsed": 3.96
   },
   {
    "name": "clien",
@@ -33,7 +33,7 @@
    "method": "direct",
    "url": "https://www.clien.net/service/board/jirum",
    "error": null,
-   "elapsed": 0.66
+   "elapsed": 0.64
   },
   {
    "name": "arca",
@@ -43,7 +43,7 @@
    "method": "direct",
    "url": "https://arca.live/b/hotdeal",
    "error": null,
-   "elapsed": 0.42
+   "elapsed": 0.89
   },
   {
    "name": "dogdrip",
@@ -53,7 +53,7 @@
    "method": "direct",
    "url": "https://www.dogdrip.net/hotdeal",
    "error": null,
-   "elapsed": 0.18
+   "elapsed": 0.21
   },
   {
    "name": "eomisae",
@@ -63,7 +63,7 @@
    "method": "direct",
    "url": "https://eomisae.co.kr/rt/rss",
    "error": null,
-   "elapsed": 1.8
+   "elapsed": 2.45
   },
   {
    "name": "mamibebe",
@@ -83,7 +83,7 @@
    "method": "direct",
    "url": "https://gall.dcinside.com/mgallery/board/lists/?id=hotdeal1&page=1",
    "error": null,
-   "elapsed": 3.15
+   "elapsed": 3.51
   },
   {
    "name": "moyoplan",
@@ -93,7 +93,7 @@
    "method": "direct",
    "url": "https://moyoplan.com/plans/themes/hot-plans",
    "error": null,
-   "elapsed": 1.29
+   "elapsed": 1.86
   }
  ]
 }
