@@ -1,29 +1,29 @@
 {
- "updated_at": "2026-12-26T16:45:54+09:00",
+ "updated_at": "2026-12-26T16:50:52+09:00",
  "total": 3000,
  "sources_total": 9,
- "sources_ok": 7,
- "sources_failed": 2,
+ "sources_ok": 9,
+ "sources_failed": 0,
  "sources": [
   {
    "name": "ppomppu",
    "label": "뽐뿌",
    "status": "ok",
-   "count": 32,
+   "count": 33,
    "method": "direct",
    "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu",
    "error": null,
-   "elapsed": 3.23
+   "elapsed": 3.02
   },
   {
    "name": "ruliweb",
    "label": "루리웹",
-   "status": "error",
-   "count": 0,
-   "method": null,
+   "status": "ok",
+   "count": 33,
+   "method": "jina",
    "url": "https://bbs.ruliweb.com/market/board/1020",
-   "error": "https://bbs.ruliweb.com/market/board/1020 → jina only / jina: HTTP 401 {\"data\":null,\"code\":401,\"name\":\"AuthenticationRequiredError\",\"status\":40103,\"message\":\"You have been blocked from perfor | popular https://bbs.ruliweb.com/market/board/1020?view_best=1 → jina only / jina: HTTP 401 {\"data\":null,\"code\":401,\"name\":\"AuthenticationRequiredError\",\"status\":40103,\"message\":\"You have been blocked from perfor",
-   "elapsed": 3.34
+   "error": null,
+   "elapsed": 3.62
   },
   {
    "name": "clien",
@@ -33,17 +33,17 @@
    "method": "direct",
    "url": "https://www.clien.net/service/board/jirum",
    "error": null,
-   "elapsed": 0.73
+   "elapsed": 0.75
   },
   {
    "name": "arca",
    "label": "아카라이브",
-   "status": "error",
-   "count": 0,
+   "status": "ok",
+   "count": 26,
    "method": null,
    "url": "https://arca.live/b/hotdeal",
-   "error": "https://arca.live/b/hotdeal → HTTP 403 / jina: HTTP 401 {\"data\":null,\"code\":401,\"name\":\"AuthenticationRequiredError\",\"status\":40103,\"message\":\"You have been blocked from perfor | popular https://arca.live/b/hotdeal?mode=best → HTTP 403 / jina: HTTP 401 {\"data\":null,\"code\":401,\"name\":\"AuthenticationRequiredError\",\"status\":40103,\"message\":\"You have been blocked from perfor",
-   "elapsed": 3.38
+   "error": "https://arca.live/b/hotdeal → HTTP 403 / jina: HTTP 503 upstream connect error or disconnect/reset before headers. reset reason: connection termination",
+   "elapsed": 3.85
   },
   {
    "name": "dogdrip",
@@ -53,7 +53,7 @@
    "method": "direct",
    "url": "https://www.dogdrip.net/hotdeal",
    "error": null,
-   "elapsed": 0.3
+   "elapsed": 0.29
   },
   {
    "name": "eomisae",
@@ -63,7 +63,7 @@
    "method": "direct",
    "url": "https://eomisae.co.kr/rt/rss",
    "error": null,
-   "elapsed": 2.6
+   "elapsed": 2.21
   },
   {
    "name": "mamibebe",
@@ -73,7 +73,7 @@
    "method": "direct",
    "url": "https://apis.naver.com/cafe-web/cafe2/ArticleListV2dot1.json?search.clubid=29434212&search.menuid=2&search.page=1&search.perPage=50",
    "error": null,
-   "elapsed": 1.66
+   "elapsed": 1.64
   },
   {
    "name": "dcinside",
@@ -83,7 +83,7 @@
    "method": "direct",
    "url": "https://gall.dcinside.com/mgallery/board/lists/?id=hotdeal1&page=1",
    "error": null,
-   "elapsed": 4.28
+   "elapsed": 3.35
   },
   {
    "name": "moyoplan",
@@ -93,7 +93,7 @@
    "method": "direct",
    "url": "https://moyoplan.com/plans/themes/hot-plans",
    "error": null,
-   "elapsed": 1.87
+   "elapsed": 1.99
   }
  ]
 }
